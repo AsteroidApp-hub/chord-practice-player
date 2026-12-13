@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コード練習プレイヤー</title>
+  <meta name="description" content="XF形式のMIDIファイルのコードと歌詞を表示しながら練習できるブラウザ用プレイヤー">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23ffb547%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 font-family=%22Arial%22 fill=%22%231b1305%22%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">コード練習プレイヤー</div>
+    <div class="song">
+      <div class="song-title" id="songTitle">MIDIファイルを開いてください</div>
+      <div class="song-sub" id="songSub"></div>
+    </div>
+    <div class="song-meta">
+      <span class="meta-item"><span class="meta-label">キー</span><span id="metaKey">—</span></span>
+      <span class="meta-item"><span class="meta-label">テンポ</span><span id="metaTempo">—</span></span>
+      <span class="meta-item"><span class="meta-label">拍子</span><span id="metaTimeSig">—</span></span>
+    </div>
+    <div class="top-actions">
+      <span class="status" id="sfStatus">音源を準備中…</span>
+      <label class="btn btn-primary" for="fileInput">ファイルを開く</label>
+      <input type="file" id="fileInput" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" hidden>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="now-panel" id="nowPanel" aria-label="現在のコードと歌詞">
+      <div class="now-head">
+        <span class="section-badge" id="nowSection"></span>
+        <div class="view-toggle" role="group" aria-label="左側の表示">
+          <button class="seg" data-view="both" aria-pressed="true">コード＋歌詞</button>
+          <button class="seg" data-view="lyrics" aria-pressed="false">歌詞のみ</button>
+        </div>
+        <button class="seg seg-single" id="btnLyricChords" aria-pressed="true" title="歌詞の上にコードを表示する">歌詞にコード</button>
+        <span class="bar-pos" id="nowBar">小節 — / —</span>
+      </div>
+
+      <div class="chord-block" id="chordBlock">
+        <div class="chord-now" id="chordNow" aria-live="off">—</div>
+        <div class="beats" id="beats"></div>
+        <div class="chord-next">
+          <span class="next-label">次</span>
+          <span class="next-name" id="chordNext">—</span>
+          <span class="next-in" id="chordNextIn"></span>
+        </div>
+      </div>
+
+      <div class="lyrics" id="lyrics" tabindex="0" aria-label="歌詞">
+        <div class="lyrics-empty">MIDIファイルを開くと歌詞が表示されます</div>
+      </div>
+    </section>
+
+    <section class="side-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="chart" aria-selected="true">コード譜</button>
+        <button class="tab" role="tab" data-tab="parts" aria-selected="false">パート</button>
+        <span class="tab-hint" id="chartHint">小節をクリックで移動／ドラッグで区間リピート</span>
+      </div>
+      <div class="tab-body" id="tab-chart">
+        <div class="chart" id="chart">
+          <div class="empty">
+            <p class="empty-title">ここにMIDIファイルをドロップ</p>
+            <p>XF形式のMIDI（コード・歌詞入り）に対応しています。<br>通常のMIDIファイルも再生できます。</p>
+            <p class="empty-note">ファイルはこのブラウザの中だけで読み込まれ、どこにも送信されません。</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-body hidden" id="tab-parts">
+        <div class="parts" id="parts"></div>
+        <div class="output">
+          <label for="outputSelect">出力先</label>
+          <select id="outputSelect">
+            <option value="internal">ブラウザ内の音源</option>
+          </select>
+          <button class="btn btn-small" id="midiConnect">MIDI機器を探す</button>
+          <p class="output-note" id="outputNote">MIDI機器への出力は Chrome / Edge で使えます。外部出力中は移調とパートのミュートは効きません。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="transport">
+    <div class="seek-row">
+      <span class="time" id="timeNow">0:00</span>
+      <div class="seek-wrap">
+        <div class="seek-loop" id="seekLoop"></div>
+        <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="再生位置">
+      </div>
+      <span class="time" id="timeTotal">0:00</span>
+    </div>
+    <div class="controls">
+      <div class="group">
+        <button class="icon-btn" id="btnStart" title="先頭へ（Home）" aria-label="先頭へ">⏮</button>
+        <button class="icon-btn" id="btnPrevBar" title="前の小節（←）" aria-label="前の小節">◀︎</button>
+        <button class="icon-btn play" id="btnPlay" title="再生／一時停止（スペース）" aria-label="再生" disabled>▶︎</button>
+        <button class="icon-btn" id="btnNextBar" title="次の小節（→）" aria-label="次の小節">▶︎▶︎</button>
+      </div>
+
+      <div class="group">
+        <span class="group-label">区間リピート</span>
+        <button class="btn btn-small" id="btnA" title="今の小節を開始点にする（A）">A</button>
+        <button class="btn btn-small" id="btnB" title="今の小節を終了点にする（B）">B</button>
+        <button class="btn btn-small toggle" id="btnLoop" title="区間リピートの切り替え（L）" aria-pressed="false">リピート</button>
+        <button class="btn btn-small" id="btnClearLoop" title="区間を解除">解除</button>
+        <span class="loop-text" id="loopText"></span>
+      </div>
+
+      <div class="group">
+        <span class="group-label">テンポ</span>
+        <button class="btn btn-small" id="tempoDown" title="遅く（↓）">−</button>
+        <span class="value" id="tempoVal">100%</span>
+        <button class="btn btn-small" id="tempoUp" title="速く（↑）">＋</button>
+      </div>
+
+      <div class="group">
+        <span class="group-label">キー</span>
+        <button class="btn btn-small" id="keyDown" title="半音下げる">♭</button>
+        <span class="value" id="keyVal">±0</span>
+        <button class="btn btn-small" id="keyUp" title="半音上げる">♯</button>
+      </div>
+
+      <div class="group">
+        <span class="group-label">音量</span>
+        <input type="range" id="volume" min="0" max="1.5" step="0.01" value="0.8" aria-label="音量">
+      </div>
+    </div>
+  </footer>
+
+  <div class="drop-overlay" id="dropOverlay"><div>ドロップして開く</div></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

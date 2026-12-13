@@ -1,0 +1,7 @@
+# 購入した曲データは公開しない
+*.mid
+*.midi
+*.MID
+*.kar
+.DS_Store
+node_modules/
