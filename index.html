@@ -33,10 +33,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-name">コード練習プレイヤー</div>
-      <a class="brand-by" href="https://studio-asteroid.com/" target="_blank" rel="noopener">制作：Studio アステロイド</a>
-    </div>
+    <div class="brand">コード練習プレイヤー</div>
     <div class="song">
       <div class="song-title" id="songTitle">MIDIファイルを開いてください</div>
       <div class="song-sub" id="songSub"></div>
@@ -48,6 +45,7 @@
     </div>
     <div class="top-actions">
       <span class="status" id="sfStatus">音源を準備中…</span>
+      <button class="btn btn-small btn-ghost" id="btnAbout" aria-haspopup="dialog">About</button>
       <label class="btn btn-primary" for="fileInput">ファイルを開く</label>
       <input type="file" id="fileInput" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" hidden>
     </div>
@@ -158,6 +156,47 @@
 
   <div class="drop-overlay" id="dropOverlay"><div>ドロップして開く</div></div>
   <div class="toast" id="toast" role="status"></div>
+
+  <dialog class="about" id="aboutDialog" aria-labelledby="aboutTitle">
+    <form method="dialog" class="about-close-form">
+      <button class="about-close" aria-label="閉じる">×</button>
+    </form>
+    <h2 id="aboutTitle">コード練習プレイヤー</h2>
+    <p>MIDIファイルを再生しながら練習できるブラウザ用プレイヤーです。コードや歌詞が埋め込まれたMIDIファイル（ヤマハのXF形式など）なら、コードと歌詞も表示します。</p>
+
+    <h3>主な機能</h3>
+    <ul>
+      <li>今のコード・次のコードの表示と、小節ごとのコード譜</li>
+      <li>ふりがな付きの歌詞表示（歌詞の上にコードも表示）</li>
+      <li>テンポ変更（音程はそのまま）・キー変更</li>
+      <li>区間リピート（コード譜で小節をドラッグ）</li>
+      <li>パートごとのミュート・ソロ・音量</li>
+    </ul>
+
+    <h3>キーボード操作</h3>
+    <dl class="keys">
+      <dt>スペース</dt><dd>再生／一時停止</dd>
+      <dt>← / →</dt><dd>前の小節／次の小節</dd>
+      <dt>↑ / ↓</dt><dd>テンポを速く／遅く</dd>
+      <dt>A / B / L</dt><dd>区間の開始／終了／リピートのオン・オフ</dd>
+    </dl>
+
+    <h3>ファイルの扱い</h3>
+    <p>開いたMIDIファイルはこのブラウザの中だけで読み込まれ、どこにも送信されません。</p>
+
+    <h3>リンク</h3>
+    <ul class="about-links">
+      <li><a href="https://github.com/AsteroidApp-hub/chord-practice-player" target="_blank" rel="noopener">ソースコード（GitHub）</a></li>
+      <li>制作：<a href="https://studio-asteroid.com/" target="_blank" rel="noopener">Studio アステロイド</a></li>
+    </ul>
+
+    <h3>使用している素材</h3>
+    <ul class="about-credits">
+      <li>音源ライブラリ：<a href="https://github.com/spessasus/spessasynth_lib" target="_blank" rel="noopener">spessasynth_lib</a>（Apache License 2.0）</li>
+      <li>音源：<a href="https://schristiancollins.com/generaluser.php" target="_blank" rel="noopener">GeneralUser GS</a>（S. Christian Collins）</li>
+    </ul>
+    <p class="about-note">このアプリはヤマハ株式会社とは関係ありません。</p>
+  </dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>

@@ -1083,7 +1083,14 @@ function setupUI() {
 
   setupChartPointer();
 
+  $("btnAbout").addEventListener("click", () => $("aboutDialog").showModal());
+  // ダイアログの外側をクリックしたら閉じる
+  $("aboutDialog").addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.close();
+  });
+
   window.addEventListener("keydown", (e) => {
+    if ($("aboutDialog").open) return;
     if (e.target.closest?.("input, select, textarea") && e.target.type !== "range") return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     switch (e.key) {

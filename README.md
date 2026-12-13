@@ -55,6 +55,6 @@ MIDIファイルを再生しながら練習できるブラウザ用プレイヤ�
 
 ## 制作
 
-[Studio アステロイド](https://studio-asteroid.com/)（東京・池袋のボーカルレコーディングスタジオ）
+[Studio アステロイド](https://studio-asteroid.com/)
 
 このアプリはヤマハ株式会社とは関係ありません。
