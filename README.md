@@ -1,6 +1,7 @@
 # コード練習プレイヤー
 
-XF形式のMIDIファイル（コード・歌詞入り）を、コードと歌詞を表示しながら再生できるブラウザ用プレイヤーです。
+MIDIファイルを再生しながら練習できるブラウザ用プレイヤーです。
+コードや歌詞が埋め込まれたMIDIファイル（ヤマハのXF形式など）なら、コードと歌詞も表示します。
 インストール不要で、macOSのバージョンに関係なく Safari / Chrome / Edge / Firefox で動きます。
 
 **公開ページ：https://asteroidapp-hub.github.io/chord-practice-player/**

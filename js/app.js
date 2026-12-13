@@ -253,7 +253,6 @@ function renderSongInfo(fileName) {
   if (info.artist) sub.push(info.artist);
   if (info.composer && info.composer !== info.artist) sub.push("作曲 " + info.composer);
   if (info.lyricist && info.lyricist !== info.artist) sub.push("作詞 " + info.lyricist);
-  if (!state.song.isXF) sub.push("XF情報なし");
   $("songSub").textContent = sub.join("　");
   document.title = `${$("songTitle").textContent} — コード練習プレイヤー`;
 }
