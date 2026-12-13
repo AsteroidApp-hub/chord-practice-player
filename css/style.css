@@ -47,7 +47,10 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
   background: var(--panel);
 }
-.brand { font-weight: 700; letter-spacing: 0.04em; color: var(--accent); white-space: nowrap; }
+.brand { white-space: nowrap; line-height: 1.3; }
+.brand-name { font-weight: 700; letter-spacing: 0.04em; color: var(--accent); }
+.brand-by { font-size: 11px; color: var(--muted); text-decoration: none; }
+.brand-by:hover { color: var(--text); text-decoration: underline; }
 .song { min-width: 0; flex: 1; }
 .song-title { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .song-sub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

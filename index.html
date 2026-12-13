@@ -5,12 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>コード練習プレイヤー</title>
   <meta name="description" content="MIDIファイルを再生しながら練習できるブラウザ用プレイヤー。コードや歌詞が埋め込まれたMIDIなら、コードと歌詞も表示します">
+  <meta name="author" content="Studio アステロイド">
+  <link rel="canonical" href="https://asteroidapp-hub.github.io/chord-practice-player/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="コード練習プレイヤー">
+  <meta property="og:description" content="MIDIファイルを再生しながら練習できるブラウザ用プレイヤー。コードや歌詞が埋め込まれたMIDIなら、コードと歌詞も表示します">
+  <meta property="og:url" content="https://asteroidapp-hub.github.io/chord-practice-player/">
+  <meta property="og:site_name" content="コード練習プレイヤー">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "コード練習プレイヤー",
+    "url": "https://asteroidapp-hub.github.io/chord-practice-player/",
+    "description": "MIDIファイルを再生しながら練習できるブラウザ用プレイヤー。コードや歌詞が埋め込まれたMIDIなら、コードと歌詞も表示します",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "Web browser",
+    "inLanguage": "ja",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "author": { "@type": "Organization", "name": "Studio アステロイド", "url": "https://studio-asteroid.com/" },
+    "publisher": { "@type": "Organization", "name": "Studio アステロイド", "url": "https://studio-asteroid.com/" }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23ffb547%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2219%22 font-weight=%22700%22 text-anchor=%22middle%22 font-family=%22Arial%22 fill=%22%231b1305%22%3EC%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">コード練習プレイヤー</div>
+    <div class="brand">
+      <div class="brand-name">コード練習プレイヤー</div>
+      <a class="brand-by" href="https://studio-asteroid.com/" target="_blank" rel="noopener">制作：Studio アステロイド</a>
+    </div>
     <div class="song">
       <div class="song-title" id="songTitle">MIDIファイルを開いてください</div>
       <div class="song-sub" id="songSub"></div>
